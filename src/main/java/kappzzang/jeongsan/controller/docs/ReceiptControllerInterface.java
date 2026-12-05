@@ -23,7 +23,7 @@ public interface ReceiptControllerInterface {
     @Operation(summary = "영수증 내역 분석&조회 API", description = "영수증 분석 요청을 처리하는 API")
     @ApiResponse(responseCode = "200", description = "영수증 분석 결과 조회 성공", content = @Content(mediaType = "application/json", schema = @Schema(implementation = ParsedReceiptResponse.class)))
     @ApiErrorTypeExample({ErrorType.INVALID_INPUT, ErrorType.EXTERNAL_API_REQUEST_TIMEOUT,
-        ErrorType.INTERNAL_SERVER_ERROR})
+        ErrorType.INTERNAL_SERVER_ERROR, ErrorType.RECEIPT_ANALYSIS_BUSY})
     ResponseEntity<JeongsanApiResponse<ParsedReceiptResponse>> analyzeReceipt(Image image);
 
     @Operation(summary = "영수증 내역 분석&조회 API 테스트", description = "영수증 분석 요청 테스트용 API")
