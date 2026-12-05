@@ -30,7 +30,6 @@ public class GlobalExceptionHandler {
     @ExceptionHandler(BulkheadFullException.class)
     public ResponseEntity<JeongsanApiResponse<Void>> bulkheadFullExceptionHandler(
         BulkheadFullException exception) {
-        // 벌크헤드 거절은 폭주 시 초당 수천 건이 될 수 있어 스택 트레이스 없이 debug로만 남긴다
         log.debug("Request rejected by bulkhead: {}", exception.getMessage());
         return JeongsanApiResponse.failure(ErrorType.RECEIPT_ANALYSIS_BUSY);
     }

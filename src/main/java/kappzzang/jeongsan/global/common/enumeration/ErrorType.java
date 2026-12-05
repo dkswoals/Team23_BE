@@ -62,7 +62,6 @@ public enum ErrorType {
     EXTERNAL_API_GENERAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E500003",
         "외부 API 호출 중 오류가 발생하였습니다."),
 
-    // 503 SERVICE_UNAVAILABLE
     RECEIPT_ANALYSIS_BUSY(HttpStatus.SERVICE_UNAVAILABLE, "E503001",
         "영수증 분석 요청이 많아 지금은 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.");
 
