@@ -1,5 +1,6 @@
 package kappzzang.jeongsan.global.exception;
 
+import io.github.resilience4j.bulkhead.BulkheadFullException;
 import kappzzang.jeongsan.global.common.dto.JeongsanApiResponse;
 import kappzzang.jeongsan.global.common.enumeration.ErrorType;
 import lombok.extern.slf4j.Slf4j;
@@ -24,5 +25,12 @@ public class GlobalExceptionHandler {
         JeongsanException exception) {
         log.error("Jeongsan Exception occurred", exception);
         return JeongsanApiResponse.failure(exception.getErrorType());
+    }
+
+    @ExceptionHandler(BulkheadFullException.class)
+    public ResponseEntity<JeongsanApiResponse<Void>> bulkheadFullExceptionHandler(
+        BulkheadFullException exception) {
+        log.debug("Request rejected by bulkhead: {}", exception.getMessage());
+        return JeongsanApiResponse.failure(ErrorType.RECEIPT_ANALYSIS_BUSY);
     }
 }

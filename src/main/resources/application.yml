@@ -1,0 +1,7 @@
+resilience4j:
+  bulkhead:
+    instances:
+      receiptAnalysis:
+        max-concurrent-calls: 5
+        max-wait-duration: 0
+        writable-stack-trace-enabled: false

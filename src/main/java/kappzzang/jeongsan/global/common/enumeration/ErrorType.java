@@ -60,7 +60,10 @@ public enum ErrorType {
     INTERNAL_SERVER_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E500001", "서버 내부 오류가 발생했습니다."),
     RECEIPT_EXTRACTION_FAILED(HttpStatus.INTERNAL_SERVER_ERROR, "E500002", "영수증 데이터 추출에 실패했습니다."),
     EXTERNAL_API_GENERAL_ERROR(HttpStatus.INTERNAL_SERVER_ERROR, "E500003",
-        "외부 API 호출 중 오류가 발생하였습니다.");
+        "외부 API 호출 중 오류가 발생하였습니다."),
+
+    RECEIPT_ANALYSIS_BUSY(HttpStatus.SERVICE_UNAVAILABLE, "E503001",
+        "영수증 분석 요청이 많아 지금은 처리할 수 없습니다. 잠시 후 다시 시도해 주세요.");
 
     private final HttpStatusCode httpStatusCode;
     private final String errorCode;
